@@ -1,19 +1,18 @@
-# ===================== IMPORTS =====================
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from pathlib import Path
 
-# ===================== PAGE CONFIG =====================
-st.set_page_config(
-    page_title="Sales Dashboard",
-    layout="wide"
-)
-
-# ===================== HEADER =====================
+st.set_page_config(page_title="Sales Dashboard", layout="wide")
 st.title("📊 Sales Dashboard")
 
-# ===================== FILE PATH =====================
-FILE_PATH = r"C:\Users\Amol.Jadhav\Downloads\Financial Sample.xlsx"
+FILE_PATH = Path(__file__).parent / "Financial Sample.xlsx"
+
+@st.cache_data(show_spinner=False)
+def load_data(path):
+    return pd.read_excel(path, engine="openpyxl")
+
+df = load_data(FILE_PATH)
 
 # ===================== LOAD DATA =====================
 @st.cache_data(show_spinner=False)
@@ -192,5 +191,6 @@ with p2:
 # ===================== DATA PREVIEW =====================
 st.markdown("### 📄 Data Preview")
 st.dataframe(fdf.head(500), use_container_width=True)
+
 
 # ===================== END OF FILE =====================
